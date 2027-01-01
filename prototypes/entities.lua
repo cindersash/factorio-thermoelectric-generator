@@ -1,4 +1,5 @@
-local lava_thermoelectric_generator = table.deepcopy(data.raw["generator"]["steam-engine"])
+local steam_engine = data.raw["generator"]["steam-engine"]
+local lava_thermoelectric_generator = table.deepcopy(steam_engine)
 
 lava_thermoelectric_generator.name = "lava-thermoelectric-generator"
 lava_thermoelectric_generator.minable = {mining_time = 0.3, result = "lava-thermoelectric-generator"}
@@ -10,6 +11,11 @@ lava_thermoelectric_generator.burns_fluid = true
 
 lava_thermoelectric_generator.fast_replaceable_group = "lava-thermoelectric-generator"
 lava_thermoelectric_generator.fluid_box.filter = "lava"
-lava_thermoelectric_generator.fluid_box.minimum_temperature = 1000
+
+if steam_engine.fluid_box.minimum_temperature ~= nil then
+  lava_thermoelectric_generator.fluid_box.minimum_temperature = 1000
+else
+  lava_thermoelectric_generator.minimum_input_temperature = 1000
+end
 
 data:extend({lava_thermoelectric_generator})

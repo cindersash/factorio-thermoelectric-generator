@@ -12,7 +12,7 @@ local lava_thermoelectric_generator_recipe = {
   results = {
     { type = "item", name = "lava-thermoelectric-generator", amount = 1 },
   },
-  category = "metallurgy",
+  categories = {"metallurgy"},
   enabled = false,
   energy_required = 10
 }
