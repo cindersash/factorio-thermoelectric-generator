@@ -13,9 +13,9 @@ lava_thermoelectric_generator.fast_replaceable_group = "lava-thermoelectric-gene
 lava_thermoelectric_generator.fluid_box.filter = "lava"
 
 if steam_engine.fluid_box.minimum_temperature ~= nil then
-  lava_thermoelectric_generator.fluid_box.minimum_temperature = 1000
+  lava_thermoelectric_generator.fluid_box.minimum_temperature = 1500
 else
-  lava_thermoelectric_generator.minimum_input_temperature = 1000
+  lava_thermoelectric_generator.minimum_input_temperature = 1500
 end
 
 data:extend({lava_thermoelectric_generator})
